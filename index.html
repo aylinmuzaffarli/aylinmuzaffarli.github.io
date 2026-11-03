@@ -337,6 +337,57 @@ section { padding: 10rem 0; width: 100%; position: relative; scroll-margin-top: 
 .section-title { font-size: 3.5rem; font-weight: 700; text-align: center; margin-bottom: 4rem; color: var(--text-primary); opacity:0; transform:translateY(20px); transition: all 0.3s cubic-bezier(0.25,0.1,0.25,1); }
 .section-title.show { opacity:1; transform:translateY(0); }
 
+
+/* FLAGSHIP RESEARCH CARD STYLES */
+.flagship-hero-card {
+  max-width: 1100px;
+  margin: 0 auto 3rem auto;
+  padding: 3rem 2.5rem;
+  background: var(--glass-white);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--shadow-elegant);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.flagship-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.flagship-abstract {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.flagship-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.flagship-links a {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.flagship-links a:hover {
+  opacity: 0.6;
+}
+
 /* CONTACT */
 footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid var(--border-steel); color: var(--text-secondary); }
 
@@ -417,6 +468,52 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
   color: #000;
   text-decoration: none;
   margin-top: auto;
+}
+
+
+/* --- COLLAPSIBLE SYSTEM STYLES --- */
+.collapsible-hidden {
+  display: none !important;
+}
+
+.toggle-btn-wrapper {
+  text-align: center;
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.toggle-btn {
+  background: var(--glass-white);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  padding: 0.85rem 2.2rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: inherit;
+}
+
+.toggle-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.toggle-btn .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.toggle-btn.active .arrow {
+  transform: rotate(180deg);
 }
 
 /* MEDIA QUERIES */
@@ -502,67 +599,40 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
   <h1>Aylin Muzaffarli</h1>
 
  <div class="hero-text">
-  <p>I break things down to understand how they work.</p>
-  <p>Then I turn that understanding into tools, systems, and ideas.</p>
-  <p>This is a record of that work.</p>
+  <p>This website showcases my independent work.</p>
 </div>
 </section>
 
 <section id="projects">
   <h2 class="section-title">My Projects</h2>
 
-  <!-- FLAGSHIP PROJECTS SECTION START -->
-  <div class="project-category-header">
-    <h3 class="category-title">Flagship Projects</h3>
-    <p class="category-desc">These are the projects I’m most focused on. They represent my current interests and the direction of my work.</p>
+
+
+<!-- FLAGSHIP RESEARCH SECTION -->
+<div class="project-category-header">
+  <h3 class="category-title">Flagship Research</h3>
+  <p class="category-desc">Independent research modeling thermodynamic physical limits in computing.</p>
+</div>
+
+<div class="flagship-hero-card">
+  <h3 class="flagship-title">The Thermodynamic Wall: Modeling the Fundamental Limits of Information Processing and Silicon Dissipation</h3>
+  <p class="flagship-abstract">
+    A Python-based simulator comparing a Landauer-based theoretical energy limit with an estimated energy cost, then evaluating the resulting power demand against a per-server cooling threshold.
+  </p>
+  <div class="flagship-links">
+    <a href="https://doi.org/10.5281/zenodo.23895701" target="_blank">Read Paper →</a>
+    <a href="https://github.com/aylinmuzaffarli/thermodynamic-wall-simulator" target="_blank">View GitHub Repository →</a>
   </div>
+</div>  
 
-  <!-- The "frame" surrounding the 3 columns -->
-  <div class="flagship-frame">
-    
-    <!-- EUB title on top of Understand (middle top of frame) -->
-    <div class="flagship-frame-title">EUB</div>
-  
-
-    <!-- Grid of 3 columns -->
-    <div class="card-grid flagship-grid">
-      
-      <!-- 1. Sky Column (Explore label on top center) -->
-      <div class="flagship-column">
-        <p class="flagship-label">Explore</p>
-        <div class="card">
-          <h3>Sky</h3>
-          <a href="https://www.aylinmuzaffarli.com/sky/" target="_blank">Open →</a>
-        </div>
-      </div>
-
-      <!-- 2. Curiosity Column (Understand label on top center) -->
-      <div class="flagship-column">
-        <p class="flagship-label">Understand</p>
-        <div class="card">
-          <h3>Curiosity</h3>
-          <a href="https://www.aylinmuzaffarli.com/curiosity/" target="_blank">Open →</a>
-        </div>
-      </div>
-
-     <!-- 3. Maker Column (Build label on top center) -->
-      <div class="flagship-column">
-        <p class="flagship-label">Build</p>
-        <div class="card">
-          <h3>Maker</h3>
-          <a href="https://www.aylinmuzaffarli.com/maker/" target="_blank">Open →</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Personal Tools Category -->
+<!-- Personal Tools Category -->
   <div class="project-category-header" style="margin-top: 5rem;">
     <h3 class="category-title">Personal Tools</h3>
     <p class="category-desc">These tools were created to solve problems I encountered on a daily basis.</p>
   </div>
-  <div class="card-grid">
+
+  <div id="personal-tools-grid" class="card-grid">
+    <!-- Card 1 (Visible) -->
     <div class="card">
       <h3>Study Session Tracker (Local Tool)</h3>
       <p>
@@ -576,13 +646,15 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
       </p>
     </div>
 
+    <!-- Card 2 (Visible) -->
     <div class="card">
       <h3>mark</h3>
       <p>Save the exact point you stopped in any lecture, lesson, or study session and continue from there without losing context.</p>
       <a href="https://www.aylinmuzaffarli.com/mark/" target="_blank">Open project →</a>
     </div>
 
-    <div class="card">
+    <!-- Card 3 (Hidden initially) -->
+    <div class="card collapsible-item-tools collapsible-hidden">
       <h3>Productivity Graph – Personal Task Visualization Tool</h3>
       <p>A tool to track and visualize your daily goal-aligned tasks.</p>
       <a href="https://www.aylinmuzaffarli.com/productivity-graph/" target="_blank">Visit Tool</a>
@@ -594,50 +666,96 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
       </p>
     </div>
 
-    <div class="card">
+    <!-- Card 4 (Hidden initially) -->
+    <div class="card collapsible-item-tools collapsible-hidden">
       <h3>Answer Checker — Personal Tool</h3>
       <p>Tool to mark test answers correct or wrong, preventing memorization during practice.</p>
       <a href="https://aylinmuzaffarli.github.io/answer-checker/" target="_blank">Try the Tool</a>
     </div>
   </div>
 
-  <!-- Earlier Work Category -->
+  <!-- Toggle Button for Personal Tools -->
+  <div class="toggle-btn-wrapper">
+   <button class="toggle-btn" id="toggle-tools-btn" onclick="toggleCategory('tools')">
+  Show More <span class="arrow">↓</span>
+</button>
+  </div>
+
+<!-- Earlier Work Category -->
   <div class="project-category-header" style="margin-top: 5rem;">
     <h3 class="category-title">Earlier Work</h3>
     <p class="category-desc">These are the projects I created earlier. While they no longer reflect my current interests, they remain an essential part of my journey as a builder.</p>
   </div>
-  <div class="card-grid">
+
+  <!-- EUB Frame (Always Visible) -->
+  <div class="flagship-frame">
+    <div class="flagship-frame-title">EUB</div>
+    <div class="card-grid flagship-grid">
+      <div class="flagship-column">
+        <p class="flagship-label">Explore</p>
+        <div class="card">
+          <h3>Sky</h3>
+          <a href="https://www.aylinmuzaffarli.com/sky/" target="_blank">Open →</a>
+        </div>
+      </div>
+
+      <div class="flagship-column">
+        <p class="flagship-label">Understand</p>
+        <div class="card">
+          <h3>Curiosity</h3>
+          <a href="https://www.aylinmuzaffarli.com/curiosity/" target="_blank">Open →</a>
+        </div>
+      </div>
+
+      <div class="flagship-column">
+        <p class="flagship-label">Build</p>
+        <div class="card">
+          <h3>Maker</h3>
+          <a href="https://www.aylinmuzaffarli.com/maker/" target="_blank">Open →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Earlier Work Cards Grid -->
+  <div id="earlier-work-grid" class="card-grid">
+    <!-- Card 1 (Visible) -->
     <div class="card">
       <h3>Trajectory — Rocket Mission Calculator</h3>
       <p>Trajectory lets you calculate rocket missions with real physics. Explore propulsion, Δv, and acceleration with easy-to-use tools and references.</p>
       <a href="https://www.aylinmuzaffarli.com/Trajectory/" target="_blank">Project Link</a>
     </div>
 
+    <!-- Card 2 (Visible) -->
     <div class="card">
       <h3>AverlinMz — AI Chatbot</h3>
       <p>Personalized chatbot for study assistance using AI for context and emotional support.</p>
       <a href="https://aylinmuzaffarli.github.io/averlinmz-site/" target="_blank">Project Link</a>
     </div>
 
-    <div class="card">
+    <!-- Card 3 (Hidden initially) -->
+    <div class="card collapsible-item-earlier collapsible-hidden">
       <h3>AI Learning Map — Beginner-Friendly Guide</h3>
       <p>Compact roadmap with tasks and resources for quick AI learning.</p>
       <a href="https://www.aylinmuzaffarli.com/ai-learning-map/" target="_blank">View the Map</a>
     </div>
 
-    <div class="card">
+    <!-- Card 4 (Hidden initially) -->
+    <div class="card collapsible-item-earlier collapsible-hidden">
       <h3>Atomaroid</h3>
       <p>Platform for physics Olympiad preparation with problems and recommendations for Russian-speaking students.</p>
       <a href="https://aylinmuzaffarli.github.io/Atomaroid/" target="_blank">Project Link</a>
     </div>
 
-    <div class="card">
+    <!-- Card 5 (Hidden initially) -->
+    <div class="card collapsible-item-earlier collapsible-hidden">
       <h3>CS50 at 14</h3>
       <p>Completion of Harvard’s CS50 course, including a self-built game and learning journal.</p>
       <a href="https://aylinmuzaffarli.github.io/cs50-at-14/" target="_blank">Project Link</a>
     </div>
 
-    <div class="card">
+    <!-- Card 6 (Hidden initially) -->
+    <div class="card collapsible-item-earlier collapsible-hidden">
       <h3>System One — Published Book</h3>
       <p>Book on Amazon exploring cognitive patterns and improved thinking awareness.</p>
       <ul>
@@ -647,13 +765,23 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
       <a href="https://drive.google.com/file/d/1C2J6kYRfKeWcWTUU5QdA10KkWbfgbsF2/view?usp=drive_link" target="_blank">Download Free Extract</a>
     </div>
 
-    <div class="card">
+    <!-- Card 7 (Hidden initially) -->
+    <div class="card collapsible-item-earlier collapsible-hidden">
       <h3>Understanding AI — How Machines Think vs Humans</h3>
       <p>Guide explaining AI decision-making with examples from my chatbot.</p>
       <a href="https://docs.google.com/document/d/1pzatz5bj6Ny-Hpx4EkdSN_vyG1kFElO6Ibc3knIH2Gc/preview" target="_blank">Read the Guide</a>
     </div>
   </div>
-</section>
+
+  <!-- Toggle Button for Earlier Work -->
+  <div class="toggle-btn-wrapper">
+    <button class="toggle-btn" id="toggle-earlier-btn" onclick="toggleCategory('earlier')">
+  Show More <span class="arrow">↓</span>
+    </button>
+  </div>
+
+  </section>
+
 
 <section id="contact">
   <h2 class="section-title">Contact</h2>
@@ -716,14 +844,7 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
         <span>GitHub</span>
       </a>
 
-      <a href="https://www.instagram.com/aylinmuzaffarli" target="_blank" rel="noopener noreferrer" class="social-link">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5ZM12 9a3 3 0 1 0 3 3 3 3 0 0 0-3-3Zm5.8-3.1a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1Z"/>
-        </svg>
-        <span>Instagram</span>
-      </a>
-
-      <a href="https://www.linkedin.com/in/aylin-muzaffarli-161261370" target="_blank" rel="noopener noreferrer" class="social-link">
+           <a href="https://www.linkedin.com/in/aylin-muzaffarli-161261370" target="_blank" rel="noopener noreferrer" class="social-link">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6.94 6.5A1.94 1.94 0 1 1 5 4.56 1.94 1.94 0 0 1 6.94 6.5ZM5.2 8.9h3.5V20H5.2ZM10.1 8.9h3.4v1.5h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.1 2.3 4.1 5.2V20h-3.5v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20h-3.5Z"/>
         </svg>
@@ -776,6 +897,33 @@ window.addEventListener('scroll', () => {
 });
 
 setActive(location.hash.replace('#','') || 'home');
+function toggleCategory(type) {
+  const items = document.querySelectorAll(`.collapsible-item-${type}`);
+  const btn = document.getElementById(`toggle-${type}-btn`);
+  
+  let isHidden = false;
+  items.forEach(item => {
+    if (item.classList.contains('collapsible-hidden')) {
+      isHidden = true;
+    }
+  });
+
+  if (isHidden) {
+    items.forEach(item => {
+      item.classList.remove('collapsible-hidden');
+      revealObserver.observe(item);
+    });
+    btn.classList.add('active');
+    btn.innerHTML = `Show Less <span class="arrow">↓</span>`; // Keep ↓ here! CSS turns it ↑
+  } else {
+    items.forEach(item => {
+      item.classList.add('collapsible-hidden');
+    });
+    btn.classList.remove('active');
+    btn.innerHTML = `Show More <span class="arrow">↓</span>`;
+  }
+}
+
 </script>
 <script>
 const form = document.getElementById('contact-form');
