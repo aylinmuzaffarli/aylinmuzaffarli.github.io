@@ -271,10 +271,10 @@ nav a:hover {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px,1fr));
+  grid-template-columns: 1fr;
   gap: 2.5rem;
   width: 100%;
-  max-width: 1400px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -614,16 +614,18 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
   <p class="category-desc">These are the projects I’m most focused on. They represent my current interests and the direction of my work.</p>
 </div>
 
-<div class="flagship-hero-card">
-  <h3 class="flagship-title">The Thermodynamic Wall: Modeling the Fundamental Limits of Information Processing and Silicon Dissipation</h3>
-  <p class="flagship-abstract">
-    A Python-based simulator comparing a Landauer-based theoretical energy limit with an estimated energy cost, then evaluating the resulting power demand against a per-server cooling threshold.
-  </p>
-  <div class="flagship-links">
-    <a href="https://doi.org/10.5281/zenodo.23895701" target="_blank">Read Paper →</a>
-    <a href="https://github.com/aylinmuzaffarli/thermodynamic-wall-simulator" target="_blank">View GitHub Repository →</a>
+<div class="card-grid">
+  <div class="card">
+    <h3>The Thermodynamic Wall: Modeling the Fundamental Limits of Information Processing and Silicon Dissipation</h3>
+    <p>
+      A Python-based simulator comparing a Landauer-based theoretical energy limit with an estimated energy cost, then evaluating the resulting power demand against a per-server cooling threshold.
+    </p>
+    <div class="flagship-links">
+      <a href="https://doi.org/10.5281/zenodo.23895701" target="_blank">Read Paper →</a>
+      <a href="https://github.com/aylinmuzaffarli/thermodynamic-wall-simulator" target="_blank">View GitHub Repository →</a>
+    </div>
   </div>
-</div>  
+</div>
 
 <!-- Personal Tools Category -->
   <div class="project-category-header" style="margin-top: 5rem;">
@@ -687,14 +689,11 @@ footer { text-align:center; padding:3rem; font-size:1rem; border-top:1px solid v
     <p class="category-desc">These are the projects I created earlier. While they no longer reflect my current interests, they remain an essential part of my journey as a builder.</p>
   </div>
 
-<!-- Maker Card (replaces EUB frame) -->
-  <div class="card-grid" style="margin-bottom: 2.5rem;">
-    <div class="card">
+<div class="card">
       <h3>Maker</h3>
-      <p>Build and experiment with hands-on electronics, physics, and engineering projects from the EUB collection.</p>
+      <p>Electronics projects and experiments I used to develop using Arduino and ESP32.</p>
       <a href="https://www.aylinmuzaffarli.com/maker/" target="_blank">Project Link</a>
     </div>
-  </div>
 
   <!-- Earlier Work Cards Grid -->
   <div id="earlier-work-grid" class="card-grid">
